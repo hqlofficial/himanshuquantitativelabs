@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hyper Quantitative Labs | Mathematical Expectancy &amp; Risk Modeler</title>
+  <meta name="description" content="Proprietary Gold (XAU/USD) Mathematical Expectancy & Risk Modeler by Hyper Quantitative Labs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #07090e;
+      --bg-card: #0c1017;
+      --ticker-bg: rgba(10, 14, 20, 0.95);
+      --border: rgba(212, 175, 55, 0.25);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-main: #f0f3f8;
+      --text-muted: #8b9bb4;
+      --gold: #d4af37;
+      --gold-light: #f5d77f;
+      --cyan: #00e5ff;
+      --green: #00e676;
+      --red: #ff5252;
+    }
+    :root[data-theme="light"] {
+      --bg: #f2f4fc;
+      --bg-card: #ffffff;
+      --ticker-bg: rgba(255, 255, 255, 0.95);
+      --border: rgba(180, 140, 30, 0.32);
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --text-main: #0d131f;
+      --text-muted: #5a6b82;
+      --gold: #b38f24;
+      --gold-light: #8c6d10;
+      --cyan: #00838f;
+      --green: #2e7d32;
+      --red: #c62828;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color .2s, border-color .2s, color .2s; }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .ticker-bar {
+      background: var(--ticker-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 9px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .ticker-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cyan);
+      letter-spacing: .08em;
+      font-weight: 700;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+    .ticker-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .desk-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .desk-link:hover { color: var(--gold); }
+    .theme-toggle-btn {
+      background: rgba(120, 120, 120, 0.12);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .brand-header {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 26px 20px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+    .brand-logo-img {
+      width: clamp(160px, 38vw, 220px);
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.35));
+      display: block;
+      margin: 0 auto;
+      transition: filter 0.3s ease, background 0.3s ease;
+    }
+    :root[data-theme="light"] .brand-logo-img {
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 2px rgba(0, 0, 0, 0.9));
+      background: radial-gradient(ellipse at center, rgba(12, 16, 23, 0.85) 40%, rgba(12, 16, 23, 0) 75%);
+      border-radius: 12px;
+      padding: 6px;
+    }
+    .brand-subtext {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(9px, 2.4vw, 11px);
+      letter-spacing: 0.16em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 18px 20px 40px;
+      flex: 1;
+    }
+    .calc-slider-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    .calc-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      text-align: left;
+    }
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 15px;
+    }
+    .calc-slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      gap: 8px;
+    }
+    .calc-slider {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .metric-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .metric-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .metric-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .metric-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .model-specs {
+      margin-top: 16px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker-bar">
+    <div class="ticker-left"><div class="pulse-dot"></div><span>EXPECTANCY &amp; RISK MODELER</span></div>
+    <div class="ticker-right">
+      <a class="desk-link" href="https://hqlofficial.github.io/himanshuquantitativelabs/">Main Desk</a>
+      <button class="theme-toggle-btn" id="themeToggleBtn">Mode: Light</button>
+    </div>
+  </div>
+
+  <header class="brand-header">
+    <a href="https://hqlofficial.github.io/himanshuquantitativelabs/" style="text-decoration:none;">
+      <img src="logo.png" alt="Hyper Quantitative Labs" class="brand-logo-img">
+    </a>
+    <span class="brand-subtext">ALPHA CORE &bull; MATHEMATICAL EXPECTANCY ENGINE</span>
+  </header>
+
+  <main class="container">
+    <div class="calc-slider-box">
+      <div class="calc-heading">MATHEMATICAL EXPECTANCY &amp; RISK MODELER (GOLD)</div>
+
+      <div class="slider-row">
+        <div class="calc-slider-header">
+          <span style="color:var(--text-muted);">Execution Horizon (1 to 12 Months):</span>
+          <span id="monthsDisplay" style="color:var(--cyan); font-weight:700;">1 Month (22 Trading Days)</span>
+        </div>
+        <input type="range" class="calc-slider" id="monthsSlider" min="1" max="12" step="1" value="1">
+      </div>
+
+      <div class="slider-row">
+        <div class="calc-slider-header">
+          <span style="color:var(--text-muted);">Allocated Capital Base:</span>
+          <span id="capitalDisplay" style="color:var(--gold-light); font-weight:700;">$500</span>
+        </div>
+        <input type="range" class="calc-slider" id="capitalSlider" min="500" max="10000" step="100" value="500">
+      </div>
+
+      <div class="slider-row">
+        <div class="calc-slider-header">
+          <span style="color:var(--text-muted);">Execution Frequency:</span>
+          <span id="frequencyDisplay" style="color:var(--cyan); font-weight:700;">1 Trade / Day (22 Total)</span>
+        </div>
+        <input type="range" class="calc-slider" id="frequencySlider" min="1" max="3" step="1" value="1">
+      </div>
+
+      <div class="slider-row">
+        <div class="calc-slider-header">
+          <span style="color:var(--text-muted);">Assumed Win Rate (Min 25%):</span>
+          <span id="winRateDisplay" style="color:var(--gold-light); font-weight:700;">25% Win Rate</span>
+        </div>
+        <input type="range" class="calc-slider" id="winRateSlider" min="25" max="70" step="1" value="25">
+      </div>
+
+      <div class="slider-row">
+        <div class="calc-slider-header">
+          <span style="color:var(--text-muted);">Risk Threshold Per Execution (5% Cap):</span>
+          <span id="riskDisplay" style="color:var(--red); font-weight:700;">$25 (5.0% Risk)</span>
+        </div>
+        <input type="range" class="calc-slider" id="riskSlider" min="5" max="25" step="1" value="25">
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="metric-label">STARTING CAPITAL</div>
+        <div class="metric-val" id="dispBase" style="color:var(--gold-light);">$500</div>
+        <div class="metric-sub">Capital Preserved</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">CYCLE WINS / LOSSES</div>
+        <div class="metric-val" id="dispWinLoss" style="color:var(--cyan);">6W / 16L</div>
+        <div class="metric-sub" id="dispWinRateSub">At 25% Win Rate</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">NET SIMULATED PROFIT</div>
+        <div class="metric-val" id="dispProfit" style="color:var(--green);">+$282.50</div>
+        <div class="metric-sub">Net Mathematical Expectancy</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">PROJECTED EQUITY</div>
+        <div class="metric-val" id="dispEquity" style="color:var(--gold-light);">$782.50</div>
+        <div class="metric-sub" id="dispGrowthSub">+56.5% Growth</div>
+      </div>
+    </div>
+
+    <div class="model-specs">Asymmetric Payoff Ratio: 1 : 4.55 &bull; 22 Trading Days / Month &bull; Educational Simulation Only</div>
+  </main>
+
+  <footer class="footer">
+    <strong>HYPER QUANTITATIVE LABS</strong>
+    <p style="margin-top:6px;">Proprietary execution infrastructure and mathematical expectancy research. Not retail investment advice. Capital risk applies to all financial market execution.</p>
+  </footer>
+
+  <script>
+    (function () {
+      function toggleTheme() {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.innerText = next === 'light' ? 'Mode: Dark' : 'Mode: Light';
+      }
+
+      function updateCalculator() {
+        const months = parseInt(document.getElementById('monthsSlider').value, 10);
+        const capital = parseFloat(document.getElementById('capitalSlider').value);
+        const tradesPerDay = parseInt(document.getElementById('frequencySlider').value, 10);
+        const tradingDays = months * 22;
+        const totalTrades = tradesPerDay * tradingDays;
+        const winRatePct = parseInt(document.getElementById('winRateSlider').value, 10);
+        const risk = parseFloat(document.getElementById('riskSlider').value);
+        const riskPct = ((risk / capital) * 100).toFixed(1);
+        const rr = 4.55;
+        const payoffPerWin = risk * rr;
+
+        const wins = Math.round(totalTrades * (winRatePct / 100));
+        const losses = totalTrades - wins;
+        const totalWinMoney = wins * payoffPerWin;
+        const totalLossMoney = losses * risk;
+        const netProfit = totalWinMoney - totalLossMoney;
+        const finalEquity = capital + netProfit;
+        const growthPct = ((netProfit / capital) * 100).toFixed(1);
+
+        document.getElementById('monthsDisplay').innerText = months + (months === 1 ? ' Month' : ' Months') + ' (' + tradingDays + ' Trading Days)';
+        document.getElementById('capitalDisplay').innerText = '$' + capital.toLocaleString();
+        document.getElementById('frequencyDisplay').innerText = tradesPerDay + (tradesPerDay === 1 ? ' Trade' : ' Trades') + ' / Day (' + totalTrades + ' Total)';
+        document.getElementById('winRateDisplay').innerText = winRatePct + '% Win Rate';
+        document.getElementById('riskDisplay').innerText = '$' + risk.toFixed(0) + ' (' + riskPct + '% Risk)';
+
+        document.getElementById('dispBase').innerText = '$' + capital.toLocaleString();
+        document.getElementById('dispWinLoss').innerText = wins + 'W / ' + losses + 'L';
+        document.getElementById('dispWinRateSub').innerText = 'At ' + winRatePct + '% Win Rate';
+
+        const profitEl = document.getElementById('dispProfit');
+        profitEl.innerText = (netProfit >= 0 ? '+$' : '-$') + Math.abs(netProfit).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        profitEl.style.color = netProfit >= 0 ? 'var(--green)' : 'var(--red)';
+
+        document.getElementById('dispEquity').innerText = '$' + finalEquity.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('dispGrowthSub').innerText = (growthPct >= 0 ? '+' : '') + growthPct + '% Growth';
+      }
+
+      function onCapitalChange() {
+        const capital = parseFloat(document.getElementById('capitalSlider').value);
+        const riskSlider = document.getElementById('riskSlider');
+        const maxRiskAllowed = Math.round(capital * 0.05);
+        riskSlider.max = maxRiskAllowed;
+        if (parseFloat(riskSlider.value) > maxRiskAllowed) {
+          riskSlider.value = maxRiskAllowed;
+        }
+        updateCalculator();
+      }
+
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+
+      ['input', 'change'].forEach(function (evt) {
+        document.getElementById('capitalSlider').addEventListener(evt, onCapitalChange);
+        document.getElementById('monthsSlider').addEventListener(evt, updateCalculator);
+        document.getElementById('frequencySlider').addEventListener(evt, updateCalculator);
+        document.getElementById('winRateSlider').addEventListener(evt, updateCalculator);
+        document.getElementById('riskSlider').addEventListener(evt, updateCalculator);
+      });
+
+      onCapitalChange();
+    })();
+  </script>
+</body>
+</html>
