@@ -7,61 +7,146 @@
   <link rel="canonical" href="https://hqlofficial.github.io/himanshuquantitativelabs/">
   <meta property="og:url" content="https://hqlofficial.github.io/himanshuquantitativelabs/">
   <meta property="og:title" content="Hyper Quantitative Labs | Proprietary Execution Desk">
-  <meta property="og:description" content="Private intraday XAU/USD orderflow execution desk. Manual execution across your own terminal and broker.">
+  <meta property="og:description" content="Private intraday XAU/USD orderflow execution desk and mathematical expectancy modeler. Manual execution across your own terminal and broker.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    :root[data-theme="dark"] { --bg: #07090e; --bg-card: #0c1017; --ticker-bg: rgba(10,14,20,0.95); --border: rgba(212,175,55,0.22); --border-subtle: rgba(255,255,255,0.08); --text-main: #f0f3f8; --text-muted: #8b9bb4; --gold: #d4af37; --gold-light: #f5d77f; --cyan: #00e5ff; --green: #00e676; --red: #ff5252; }
-    :root[data-theme="light"] { --bg: #f2f4fc; --bg-card: #ffffff; --ticker-bg: rgba(255,255,255,0.95); --border: rgba(180,140,30,0.3); --border-subtle: rgba(0,0,0,0.08); --text-main: #0d131f; --text-muted: #5a6b82; --gold: #b38f24; --gold-light: #8c6d10; --cyan: #00838f; --green: #2e7d32; --red: #c62828; }
+    :root[data-theme="dark"] {
+      --bg: #07090e;
+      --bg-card: #0c1017;
+      --ticker-bg: rgba(10, 14, 20, 0.95);
+      --border: rgba(212, 175, 55, 0.22);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-main: #f0f3f8;
+      --text-muted: #8b9bb4;
+      --gold: #d4af37;
+      --gold-light: #f5d77f;
+      --cyan: #00e5ff;
+      --green: #00e676;
+      --red: #ff5252;
+    }
+    :root[data-theme="light"] {
+      --bg: #f2f4fc;
+      --bg-card: #ffffff;
+      --ticker-bg: rgba(255, 255, 255, 0.95);
+      --border: rgba(180, 140, 30, 0.3);
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --text-main: #0d131f;
+      --text-muted: #5a6b82;
+      --gold: #b38f24;
+      --gold-light: #8c6d10;
+      --cyan: #00838f;
+      --green: #2e7d32;
+      --red: #c62828;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color .2s, border-color .2s, color .2s; }
     html { scroll-behavior: smooth; }
-    body { background-color: var(--bg); color: var(--text-main); font-family: 'Inter', sans-serif; line-height: 1.5; overflow-x: hidden; padding-bottom: 90px; }
-    
-    .ticker-bar { background: var(--ticker-bg); border-bottom: 1px solid var(--border-subtle); padding: 9px 18px; font-family: 'JetBrains Mono', monospace; font-size: 11px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
-    .ticker-left { display: flex; align-items: center; gap: 8px; color: var(--cyan); letter-spacing: .08em; font-weight: 700; }
-    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
-    .ticker-links { display: flex; align-items: center; gap: 10px; }
-    .social-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-family: 'Inter', sans-serif; font-size: 11px; text-decoration: none; padding: 4px 8px; border-radius: 4px; }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+    }
+
+    .ticker-bar {
+      background: var(--ticker-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 9px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .ticker-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cyan);
+      letter-spacing: .08em;
+      font-weight: 700;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+    .ticker-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .social-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
     .social-btn:hover { color: var(--gold); }
-    .theme-toggle-btn { background: rgba(120,120,120,0.12); border: 1px solid var(--border-subtle); color: var(--text-main); border-radius: 20px; padding: 4px 10px; font-size: 11px; cursor: pointer; font-family: 'JetBrains Mono', monospace; }
-    
-    .navbar { 
-      max-width: 1100px; 
-      margin: 0 auto; 
-      padding: 22px 20px 14px; 
-      display: flex; 
-      flex-direction: column; 
-      align-items: center; 
-      justify-content: center; 
-      gap: 14px; 
-      text-align: center; 
+    .theme-toggle-btn {
+      background: rgba(120, 120, 120, 0.12);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .navbar {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
     }
     @media (min-width: 768px) {
-      .navbar { 
-        flex-direction: row; 
-        justify-content: space-between; 
-        text-align: left; 
-        padding: 18px 20px; 
+      .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        padding: 18px 20px;
       }
     }
 
-    .brand-group { 
-      display: flex; 
-      flex-direction: column; 
-      align-items: center; 
-      justify-content: center; 
-      text-align: center; 
-      gap: 4px; 
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
     }
 
-    .brand-logo-img { 
-      width: clamp(150px, 34vw, 210px); 
-      height: auto; 
-      object-fit: contain; 
-      filter: drop-shadow(0 0 12px rgba(212,175,55,0.35)); 
-      display: block; 
-      margin: 0 auto; 
+    .brand-logo-img {
+      width: clamp(150px, 34vw, 210px);
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.35));
+      display: block;
+      margin: 0 auto;
       transition: filter 0.3s ease, background 0.3s ease;
     }
 
@@ -72,66 +157,331 @@
       padding: 6px;
     }
 
-    .brand-subtext { 
-      display: block; 
-      font-family: 'JetBrains Mono', monospace; 
-      font-size: clamp(9px, 2.4vw, 11px); 
-      letter-spacing: 0.16em; 
-      color: var(--cyan); 
-      font-weight: 700; 
-      margin-top: 2px; 
-      text-align: center; 
+    .brand-subtext {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(9px, 2.4vw, 11px);
+      letter-spacing: 0.16em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-top: 2px;
+      text-align: center;
     }
 
-    .cta-nav-btn { 
-      background: linear-gradient(135deg, #f5d77f, #d4af37 50%, #8c7128); 
-      color: #000; 
-      font-weight: 800; 
-      font-size: 12px; 
-      padding: 9px 20px; 
-      border-radius: 6px; 
-      border: none; 
-      cursor: pointer; 
-      white-space: nowrap; 
-      box-shadow: 0 4px 14px rgba(212,175,55,0.25); 
+    .cta-nav-btn {
+      background: linear-gradient(135deg, #f5d77f, #d4af37 50%, #8c7128);
+      color: #000;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 9px 20px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
     }
-    
-    .container { max-width: 1040px; margin: 0 auto; padding: 12px 20px 30px; }
-    .hero { text-align: center; padding: 18px 0 36px; }
 
-    .badge-pill-container { display: flex; justify-content: center; margin-bottom: 24px; }
-    .badge-wrap { display: inline-flex; align-items: center; justify-content: center; gap: 14px; background: var(--bg-card); border: 1.5px solid rgba(212,175,55,0.45); border-radius: 40px; padding: 10px 22px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--gold-light); line-height: 1.35; box-shadow: 0 4px 16px rgba(0,0,0,0.45); }
-    .badge-col { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-    .badge-dot { color: var(--gold); font-size: 14px; line-height: 1; }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px 30px;
+    }
+    .hero {
+      text-align: center;
+      padding: 18px 0 36px;
+    }
 
-    .hero-title { font-family: 'Cinzel', serif; font-size: clamp(26px, 5.5vw, 44px); font-weight: 800; line-height: 1.25; margin-bottom: 18px; text-transform: uppercase; }
-    .highlight-gold { background: linear-gradient(180deg, #fbf2c4, #d4af37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .badge-pill-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .badge-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border-radius: 40px;
+      padding: 10px 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--gold-light);
+      line-height: 1.35;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+    .badge-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .badge-dot {
+      color: var(--gold);
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(26px, 5.5vw, 44px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+    .highlight-gold {
+      background: linear-gradient(180deg, #fbf2c4, #d4af37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     .highlight-cyan { color: var(--cyan); }
-    .hero-desc { max-width: 680px; margin: 0 auto 24px; font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+    .hero-desc {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
 
-    .section-head { text-align: center; margin-bottom: 32px; }
-    .section-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: var(--gold); text-transform: uppercase; }
-    .section-title { font-family: 'Cinzel', serif; font-size: 32px; font-weight: 700; }
-    
-    .pricing-wrap { display: flex; justify-content: center; max-width: 660px; margin: 0 auto 40px; }
-    .price-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 34px 28px; display: flex; flex-direction: column; justify-content: space-between; position: relative; width: 100%; }
-    .price-card.featured { border: 1.5px solid var(--gold); background: linear-gradient(180deg, rgba(212,175,55,0.07), var(--bg-card) 45%); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
-    .card-ribbon { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #f5d77f, #d4af37); color: #000; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 800; padding: 4px 16px; border-radius: 20px; letter-spacing: .08em; white-space: nowrap; }
-    .tier-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
-    .tier-name { font-family: 'Cinzel', serif; font-size: 26px; font-weight: 700; margin-bottom: 8px; }
-    .tier-summary { font-size: 13.5px; color: var(--text-muted); margin-bottom: 22px; line-height: 1.6; }
-    .price-block { border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 16px 0; margin-bottom: 22px; }
-    .price-num { font-family: 'Cinzel', serif; font-size: 44px; font-weight: 800; color: var(--gold-light); line-height: 1; }
-    .price-curr { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); margin-top: 8px; display: block; }
-    .fx-rate-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan); margin-top: 4px; display: block; }
-    .tier-features { list-style: none; margin-bottom: 30px; display: flex; flex-direction: column; gap: 14px; }
-    .tier-features li { font-size: 13.5px; display: flex; align-items: flex-start; gap: 10px; color: var(--text-main); line-height: 1.45; }
-    .tier-actions { display: flex; flex-direction: column; gap: 10px; }
-    .btn-action-primary { background: linear-gradient(135deg, #00e676, #00b0ff); color: #000; font-weight: 800; font-size: 14px; padding: 15px; border-radius: 8px; border: none; cursor: pointer; transition: transform .15s ease, opacity .15s ease; }
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .14em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 700;
+    }
+
+    /* Gold Mathematical Expectancy Calculator */
+    .calc-section {
+      max-width: 740px;
+      margin: 0 auto 56px;
+    }
+    .calc-slider-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    .calc-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      text-align: left;
+    }
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 15px;
+    }
+    .calc-slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      gap: 8px;
+    }
+    .calc-slider {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .metric-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .metric-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .metric-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .metric-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+    .model-specs {
+      margin-top: 14px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Institutional Desk Allocation Card */
+    .pricing-wrap {
+      display: flex;
+      justify-content: center;
+      max-width: 660px;
+      margin: 0 auto 40px;
+    }
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      width: 100%;
+    }
+    .price-card.featured {
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.07), var(--bg-card) 45%);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    .card-ribbon {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #f5d77f, #d4af37);
+      color: #000;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 16px;
+      border-radius: 20px;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+    .tier-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .tier-name {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .tier-summary {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    .price-block {
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 0;
+      margin-bottom: 22px;
+    }
+    .price-num {
+      font-family: 'Cinzel', serif;
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .price-curr {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      display: block;
+    }
+    .fx-rate-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      margin-top: 4px;
+      display: block;
+    }
+    .tier-features {
+      list-style: none;
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tier-features li {
+      font-size: 13.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+    .tier-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-action-primary {
+      background: linear-gradient(135deg, #00e676, #00b0ff);
+      color: #000;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 15px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease;
+    }
     .btn-action-primary:hover { opacity: 0.95; transform: translateY(-1px); }
-    .btn-action-secondary { background: rgba(120,120,120,0.06); border: 1px solid var(--border-subtle); color: var(--text-main); font-weight: 600; font-size: 13px; padding: 13px; border-radius: 8px; cursor: pointer; }
+    .btn-action-secondary {
+      background: rgba(120, 120, 120, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 13px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
     .btn-action-secondary:hover { border-color: var(--gold); }
-    .footer { border-top: 1px solid var(--border-subtle); padding: 30px 20px; text-align: center; font-size: 12px; color: var(--text-muted); }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
@@ -164,7 +514,7 @@
           </div>
           <div class="badge-dot">•</div>
           <div class="badge-col">
-            <span>1:4.45+</span>
+            <span>1:4.55+</span>
             <span>ASYMMETRY</span>
           </div>
         </div>
@@ -178,6 +528,83 @@
       </p>
     </section>
 
+    <!-- Gold Mathematical Expectancy & Risk Modeler -->
+    <section class="calc-section">
+      <div class="section-head">
+        <span class="section-tag">Quantitative Risk Simulation</span>
+        <h3 class="section-title">Gold Expectancy Modeler</h3>
+      </div>
+
+      <div class="calc-slider-box">
+        <div class="calc-heading">MATHEMATICAL EXPECTANCY &amp; RISK MODELER (XAU/USD)</div>
+
+        <div class="slider-row">
+          <div class="calc-slider-header">
+            <span style="color:var(--text-muted);">Execution Horizon (1 to 12 Months):</span>
+            <span id="monthsDisplay" style="color:var(--cyan); font-weight:700;">1 Month (22 Trading Days)</span>
+          </div>
+          <input type="range" class="calc-slider" id="monthsSlider" min="1" max="12" step="1" value="1">
+        </div>
+
+        <div class="slider-row">
+          <div class="calc-slider-header">
+            <span style="color:var(--text-muted);">Allocated Capital Base:</span>
+            <span id="capitalDisplay" style="color:var(--gold-light); font-weight:700;">$500</span>
+          </div>
+          <input type="range" class="calc-slider" id="capitalSlider" min="500" max="10000" step="100" value="500">
+        </div>
+
+        <div class="slider-row">
+          <div class="calc-slider-header">
+            <span style="color:var(--text-muted);">Execution Frequency:</span>
+            <span id="frequencyDisplay" style="color:var(--cyan); font-weight:700;">1 Trade / Day (22 Total)</span>
+          </div>
+          <input type="range" class="calc-slider" id="frequencySlider" min="1" max="3" step="1" value="1">
+        </div>
+
+        <div class="slider-row">
+          <div class="calc-slider-header">
+            <span style="color:var(--text-muted);">Assumed Win Rate (Min 25%):</span>
+            <span id="winRateDisplay" style="color:var(--gold-light); font-weight:700;">25% Win Rate</span>
+          </div>
+          <input type="range" class="calc-slider" id="winRateSlider" min="25" max="70" step="1" value="25">
+        </div>
+
+        <div class="slider-row">
+          <div class="calc-slider-header">
+            <span style="color:var(--text-muted);">Risk Threshold Per Execution (5% Cap):</span>
+            <span id="riskDisplay" style="color:var(--red); font-weight:700;">$25 (5.0% Risk)</span>
+          </div>
+          <input type="range" class="calc-slider" id="riskSlider" min="5" max="25" step="1" value="25">
+        </div>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-label">STARTING CAPITAL</div>
+          <div class="metric-val" id="dispBase" style="color:var(--gold-light);">$500</div>
+          <div class="metric-sub">Capital Preserved</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">CYCLE WINS / LOSSES</div>
+          <div class="metric-val" id="dispWinLoss" style="color:var(--cyan);">6W / 16L</div>
+          <div class="metric-sub" id="dispWinRateSub">At 25% Win Rate</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">NET SIMULATED PROFIT</div>
+          <div class="metric-val" id="dispProfit" style="color:var(--green);">+$282.50</div>
+          <div class="metric-sub">Net Mathematical Expectancy</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">PROJECTED EQUITY</div>
+          <div class="metric-val" id="dispEquity" style="color:var(--gold-light);">$782.50</div>
+          <div class="metric-sub" id="dispGrowthSub">+56.5% Growth</div>
+        </div>
+      </div>
+
+      <div class="model-specs">Asymmetric Payoff Ratio: 1 : 4.55 &bull; 22 Trading Days / Month &bull; Educational Simulation Only</div>
+    </section>
+    <!-- Institutional Desk Allocation -->
     <section>
       <div class="section-head">
         <span class="section-tag">Direct Institutional Access</span>
@@ -198,7 +625,7 @@
             </div>
             <ul class="tier-features">
               <li>✓ <strong>Direct Live Execution Access:</strong> Trade live alongside the founder during high-volume sessions. You execute every trade manually on your own preferred broker or terminal.</li>
-              <li>✓ <strong>Real-Time Execution Broadcasts:</strong> Instant breakdown of setups before the sweep occurs—complete with manual entry triggers, invalidation levels, and 1:4.45+ targets.</li>
+              <li>✓ <strong>Real-Time Execution Broadcasts:</strong> Instant breakdown of setups before the sweep occurs—complete with manual entry triggers, invalidation levels, and 1:4.55+ targets.</li>
               <li>✓ <strong>Universal Device Autonomy:</strong> Execute trades directly from your iPhone, Android, or desktop setup with 100% control over your own funds.</li>
             </ul>
           </div>
@@ -210,6 +637,7 @@
       </div>
     </section>
   </main>
+
   <footer class="footer">
     <strong>HYPER QUANTITATIVE LABS</strong>
     <p style="margin-top:6px;">Proprietary execution infrastructure and mathematical expectancy research. Not retail investment advice. Capital risk applies to all financial market execution.</p>
@@ -285,6 +713,64 @@
         if (btn) btn.innerText = next === 'light' ? 'Mode: Dark' : 'Mode: Light';
       }
 
+      // Gold Expectancy Calculator Logic
+      function updateCalculator() {
+        const months = parseInt(document.getElementById('monthsSlider').value, 10);
+        const capital = parseFloat(document.getElementById('capitalSlider').value);
+        const tradesPerDay = parseInt(document.getElementById('frequencySlider').value, 10);
+        const tradingDays = months * 22;
+        const totalTrades = tradesPerDay * tradingDays;
+        const winRatePct = parseInt(document.getElementById('winRateSlider').value, 10);
+        const risk = parseFloat(document.getElementById('riskSlider').value);
+        const riskPct = ((risk / capital) * 100).toFixed(1);
+        const rr = 4.55;
+        const payoffPerWin = risk * rr;
+
+        const wins = Math.round(totalTrades * (winRatePct / 100));
+        const losses = totalTrades - wins;
+        const totalWinMoney = wins * payoffPerWin;
+        const totalLossMoney = losses * risk;
+        const netProfit = totalWinMoney - totalLossMoney;
+        const finalEquity = capital + netProfit;
+        const growthPct = ((netProfit / capital) * 100).toFixed(1);
+
+        document.getElementById('monthsDisplay').innerText = months + (months === 1 ? ' Month' : ' Months') + ' (' + tradingDays + ' Trading Days)';
+        document.getElementById('capitalDisplay').innerText = '$' + capital.toLocaleString();
+        document.getElementById('frequencyDisplay').innerText = tradesPerDay + (tradesPerDay === 1 ? ' Trade' : ' Trades') + ' / Day (' + totalTrades + ' Total)';
+        document.getElementById('winRateDisplay').innerText = winRatePct + '% Win Rate';
+        document.getElementById('riskDisplay').innerText = '$' + risk.toFixed(0) + ' (' + riskPct + '% Risk)';
+
+        document.getElementById('dispBase').innerText = '$' + capital.toLocaleString();
+        document.getElementById('dispWinLoss').innerText = wins + 'W / ' + losses + 'L';
+        document.getElementById('dispWinRateSub').innerText = 'At ' + winRatePct + '% Win Rate';
+
+        const profitEl = document.getElementById('dispProfit');
+        profitEl.innerText = (netProfit >= 0 ? '+$' : '-$') + Math.abs(netProfit).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        profitEl.style.color = netProfit >= 0 ? 'var(--green)' : 'var(--red)';
+
+        document.getElementById('dispEquity').innerText = '$' + finalEquity.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('dispGrowthSub').innerText = (growthPct >= 0 ? '+' : '') + growthPct + '% Growth';
+      }
+
+      function onCapitalChange() {
+        const capital = parseFloat(document.getElementById('capitalSlider').value);
+        const riskSlider = document.getElementById('riskSlider');
+        const maxRiskAllowed = Math.round(capital * 0.05);
+        riskSlider.max = maxRiskAllowed;
+        if (parseFloat(riskSlider.value) > maxRiskAllowed) {
+          riskSlider.value = maxRiskAllowed;
+        }
+        updateCalculator();
+      }
+
+      ['input', 'change'].forEach(function (evt) {
+        document.getElementById('capitalSlider').addEventListener(evt, onCapitalChange);
+        document.getElementById('monthsSlider').addEventListener(evt, updateCalculator);
+        document.getElementById('frequencySlider').addEventListener(evt, updateCalculator);
+        document.getElementById('winRateSlider').addEventListener(evt, updateCalculator);
+        document.getElementById('riskSlider').addEventListener(evt, updateCalculator);
+      });
+
       // Audio Logic
       const audioEl = document.getElementById('deskAudio');
       const audioBtn = document.getElementById('audioToggleBtn');
@@ -340,6 +826,7 @@
       document.getElementById('ctaAccessBtn').addEventListener('click', scrollToAllocation);
       document.getElementById('applyDeskIg').addEventListener('click', openInstagram);
 
+      onCapitalChange();
       renderDeskUsd(FALLBACK_USD_INR, false);
       fetchLiveUsdRate();
     })();
