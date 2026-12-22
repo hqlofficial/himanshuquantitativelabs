@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hyper Quantitative Labs | Proprietary Execution Desk</title>
+  <link rel="canonical" href="https://hqlofficial.github.io/himanshuquantitativelabs/">
+  <meta property="og:url" content="https://hqlofficial.github.io/himanshuquantitativelabs/">
+  <meta property="og:title" content="Hyper Quantitative Labs | Proprietary Execution Desk">
+  <meta property="og:description" content="Private intraday XAU/USD orderflow execution desk. Manual execution across your own terminal and broker.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -93,7 +97,7 @@
     }
     
     .container { max-width: 1040px; margin: 0 auto; padding: 12px 20px 30px; }
-    .hero { text-align: center; padding: 14px 0 40px; }
+    .hero { text-align: center; padding: 18px 0 36px; }
 
     .badge-pill-container { display: flex; justify-content: center; margin-bottom: 24px; }
     .badge-wrap { display: inline-flex; align-items: center; justify-content: center; gap: 14px; background: var(--bg-card); border: 1.5px solid rgba(212,175,55,0.45); border-radius: 40px; padding: 10px 22px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--gold-light); line-height: 1.35; box-shadow: 0 4px 16px rgba(0,0,0,0.45); }
@@ -103,21 +107,9 @@
     .hero-title { font-family: 'Cinzel', serif; font-size: clamp(26px, 5.5vw, 44px); font-weight: 800; line-height: 1.25; margin-bottom: 18px; text-transform: uppercase; }
     .highlight-gold { background: linear-gradient(180deg, #fbf2c4, #d4af37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .highlight-cyan { color: var(--cyan); }
-    .hero-desc { max-width: 680px; margin: 0 auto 36px; font-size: 15px; color: var(--text-muted); line-height: 1.7; }
-    
-    .calc-container { max-width: 720px; margin: 0 auto 50px; }
-    .calc-slider-box { background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
-    .slider-row { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
-    .calc-slider-header { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
-    .calc-slider { width: 100%; accent-color: var(--gold); cursor: pointer; }
-    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media (min-width: 600px) { .metric-grid { grid-template-columns: repeat(4, 1fr); } }
-    .metric-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px; text-align: center; }
-    .metric-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
-    .metric-val { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
-    .metric-sub { font-size: 10.5px; color: var(--text-muted); }
+    .hero-desc { max-width: 680px; margin: 0 auto 24px; font-size: 15px; color: var(--text-muted); line-height: 1.7; }
 
-    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-head { text-align: center; margin-bottom: 32px; }
     .section-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: var(--gold); text-transform: uppercase; }
     .section-title { font-family: 'Cinzel', serif; font-size: 32px; font-weight: 700; }
     
@@ -130,7 +122,8 @@
     .tier-summary { font-size: 13.5px; color: var(--text-muted); margin-bottom: 22px; line-height: 1.6; }
     .price-block { border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 16px 0; margin-bottom: 22px; }
     .price-num { font-family: 'Cinzel', serif; font-size: 44px; font-weight: 800; color: var(--gold-light); line-height: 1; }
-    .price-curr { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); margin-top: 6px; display: block; }
+    .price-curr { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); margin-top: 8px; display: block; }
+    .fx-rate-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan); margin-top: 4px; display: block; }
     .tier-features { list-style: none; margin-bottom: 30px; display: flex; flex-direction: column; gap: 14px; }
     .tier-features li { font-size: 13.5px; display: flex; align-items: flex-start; gap: 10px; color: var(--text-main); line-height: 1.45; }
     .tier-actions { display: flex; flex-direction: column; gap: 10px; }
@@ -153,7 +146,9 @@
 
   <header class="navbar">
     <div class="brand-group">
-      <img src="logo.png" alt="Hyper Quantitative Labs" class="brand-logo-img">
+      <a href="https://hqlofficial.github.io/himanshuquantitativelabs/" style="text-decoration:none;">
+        <img src="logo.png" alt="Hyper Quantitative Labs" class="brand-logo-img">
+      </a>
       <span class="brand-subtext">ALPHA CORE &bull; ORDERFLOW EXECUTION</span>
     </div>
     <button class="cta-nav-btn" id="ctaAccessBtn">Request Allocation</button>
@@ -179,79 +174,8 @@
         Exploit Institutional Liquidity Sweeps with <span class="highlight-cyan">+EV Expectancy</span> and <span class="highlight-gold">Structured Risk.</span>
       </h2>
       <p class="hero-desc">
-        A private proprietary execution desk engineered around high-conviction liquidity sweep models on Gold (XAU/USD). Zero automated bots. Execute manually from your own terminal and master institutional orderflow alongside our desk.
+        A private proprietary execution desk engineered around high-conviction liquidity sweep models on Gold (XAU/USD). Zero automated bots. Execute manually from your own terminal alongside our desk.
       </p>
-
-      <div class="calc-container">
-        <div class="calc-slider-box">
-          <div style="font-family:'Cinzel',serif; font-size:14px; font-weight:700; color:var(--gold-light); margin-bottom:4px; text-align:left;">
-            MATHEMATICAL EXPECTANCY &amp; RISK MODELER (GOLD)
-          </div>
-
-          <div class="slider-row">
-            <div class="calc-slider-header">
-              <span style="color:var(--text-muted);">Execution Horizon (1 to 12 Months):</span>
-              <span id="monthsDisplay" style="color:var(--cyan); font-weight:700;">1 Month (22 Trading Days)</span>
-            </div>
-            <input type="range" class="calc-slider" id="monthsSlider" min="1" max="12" step="1" value="1">
-          </div>
-
-          <div class="slider-row">
-            <div class="calc-slider-header">
-              <span style="color:var(--text-muted);">Allocated Capital Base:</span>
-              <span id="capitalDisplay" style="color:var(--gold-light); font-weight:700;">$500</span>
-            </div>
-            <input type="range" class="calc-slider" id="capitalSlider" min="500" max="10000" step="100" value="500">
-          </div>
-
-          <div class="slider-row">
-            <div class="calc-slider-header">
-              <span style="color:var(--text-muted);">Execution Frequency:</span>
-              <span id="frequencyDisplay" style="color:var(--cyan); font-weight:700;">1 Trade / Day (22 Total)</span>
-            </div>
-            <input type="range" class="calc-slider" id="frequencySlider" min="1" max="3" step="1" value="1">
-          </div>
-
-          <div class="slider-row">
-            <div class="calc-slider-header">
-              <span style="color:var(--text-muted);">Assumed Win Rate (Min 25%):</span>
-              <span id="winRateDisplay" style="color:var(--gold-light); font-weight:700;">25% Win Rate</span>
-            </div>
-            <input type="range" class="calc-slider" id="winRateSlider" min="25" max="70" step="1" value="25">
-          </div>
-
-          <div class="slider-row">
-            <div class="calc-slider-header">
-              <span style="color:var(--text-muted);">Risk Threshold Per Execution (5% Cap):</span>
-              <span id="riskDisplay" style="color:var(--red); font-weight:700;">$25 (5.0% Risk)</span>
-            </div>
-            <input type="range" class="calc-slider" id="riskSlider" min="5" max="25" step="1" value="25">
-          </div>
-        </div>
-
-        <div class="metric-grid">
-          <div class="metric-card">
-            <div class="metric-label">STARTING CAPITAL</div>
-            <div class="metric-val" id="dispBase" style="color:var(--gold-light);">$500</div>
-            <div class="metric-sub">Capital Preserved</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-label">CYCLE WINS / LOSSES</div>
-            <div class="metric-val" id="dispWinLoss" style="color:var(--cyan);">6W / 16L</div>
-            <div class="metric-sub" id="dispWinRateSub">At 25% Win Rate</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-label">NET SIMULATED PROFIT</div>
-            <div class="metric-val" id="dispProfit" style="color:var(--green);">+$282.50</div>
-            <div class="metric-sub">Net Mathematical Expectancy</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-label">PROJECTED EQUITY</div>
-            <div class="metric-val" id="dispEquity" style="color:var(--gold-light);">$782.50</div>
-            <div class="metric-sub" id="dispGrowthSub">+56.5% Growth</div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section>
@@ -266,22 +190,21 @@
           <div>
             <span class="tier-badge">Private Execution Desk</span>
             <h4 class="tier-name">Institutional Desk Allocation</h4>
-            <p class="tier-summary">Execute live trades on your own device and learn proprietary Gold orderflow mechanics directly with the desk founder.</p>
+            <p class="tier-summary">Execute live trades on your own device with real-time institutional guidance directly alongside the desk founder.</p>
             <div class="price-block">
-              <span class="price-num">₹40,000</span>
-              <span class="price-curr">ONE-TIME INSTITUTIONAL SEAT ALLOCATION (~$480 USD)</span>
+              <span class="price-num">₹50,000</span>
+              <span class="price-curr" id="usdPriceDisplay">ONE-TIME INSTITUTIONAL SEAT ALLOCATION (~$542.08 USD)</span>
+              <span class="fx-rate-note" id="fxRateNote">Reference rate: 1 USD = ₹92.24 INR</span>
             </div>
             <ul class="tier-features">
               <li>✓ <strong>Direct Live Execution Access:</strong> Trade live alongside the founder during high-volume sessions. You execute every trade manually on your own preferred broker or terminal.</li>
               <li>✓ <strong>Real-Time Execution Broadcasts:</strong> Instant breakdown of setups before the sweep occurs—complete with manual entry triggers, invalidation levels, and 1:4.45+ targets.</li>
-              <li>✓ <strong>Trade &amp; Learn Dynamic:</strong> Understand the exact institutional footprints behind every live trade instead of blindly relying on black-box bots.</li>
               <li>✓ <strong>Universal Device Autonomy:</strong> Execute trades directly from your iPhone, Android, or desktop setup with 100% control over your own funds.</li>
-              <li>✓ <strong>Strict Risk Protocols:</strong> Learn how to enforce the institutional 3-SL daily circuit breaker to keep capital completely protected.</li>
             </ul>
           </div>
           <div class="tier-actions">
             <button class="btn-action-primary" id="applyDeskWa">Apply for Desk Seat via WhatsApp</button>
-            <button class="btn-action-secondary" id="applyDeskIg">Inquire on Instagram DM (@hqlofficial)</button>
+            <button class="btn-action-secondary" id="applyDeskIg">Inquire on Instagram DM</button>
           </div>
         </div>
       </div>
@@ -304,6 +227,37 @@
     (function () {
       const WHATSAPP_NUM = "918369881031";
       const INSTAGRAM_HANDLE = "hqlofficial";
+      const SITE_URL = "https://hqlofficial.github.io/himanshuquantitativelabs/";
+      const DESK_PRICE_INR = 50000;
+      const FALLBACK_USD_INR = 92.23665;
+      let currentUsdPrice = (DESK_PRICE_INR / FALLBACK_USD_INR).toFixed(2);
+
+      function renderDeskUsd(rate, isLive) {
+        currentUsdPrice = (DESK_PRICE_INR / rate).toFixed(2);
+        const usdEl = document.getElementById('usdPriceDisplay');
+        const noteEl = document.getElementById('fxRateNote');
+        if (usdEl) {
+          usdEl.innerText = 'ONE-TIME INSTITUTIONAL SEAT ALLOCATION (~$' + Number(currentUsdPrice).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD)';
+        }
+        if (noteEl) {
+          noteEl.innerText = (isLive ? 'Live rate: ' : 'Reference rate: ') + '1 USD = ₹' + rate.toFixed(2) + ' INR';
+        }
+      }
+
+      async function fetchLiveUsdRate() {
+        try {
+          const res = await fetch('https://open.er-api.com/v6/latest/USD');
+          if (!res.ok) throw new Error('FX fetch failed');
+          const data = await res.json();
+          if (data && data.rates && data.rates.INR) {
+            renderDeskUsd(data.rates.INR, true);
+          } else {
+            renderDeskUsd(FALLBACK_USD_INR, false);
+          }
+        } catch (err) {
+          renderDeskUsd(FALLBACK_USD_INR, false);
+        }
+      }
 
       function openWhatsApp(msgText) {
         const msg = encodeURIComponent(msgText);
@@ -329,55 +283,6 @@
         html.setAttribute('data-theme', next);
         const btn = document.getElementById('themeToggleBtn');
         if (btn) btn.innerText = next === 'light' ? 'Mode: Dark' : 'Mode: Light';
-      }
-
-      function updateCalculator() {
-        const months = parseInt(document.getElementById('monthsSlider').value, 10);
-        const capital = parseFloat(document.getElementById('capitalSlider').value);
-        const tradesPerDay = parseInt(document.getElementById('frequencySlider').value, 10);
-        const tradingDays = months * 22;
-        const totalTrades = tradesPerDay * tradingDays;
-        const winRatePct = parseInt(document.getElementById('winRateSlider').value, 10);
-        const risk = parseFloat(document.getElementById('riskSlider').value);
-        const riskPct = ((risk / capital) * 100).toFixed(1);
-        const rr = 4.55;
-        const payoffPerWin = risk * rr;
-
-        const wins = Math.round(totalTrades * (winRatePct / 100));
-        const losses = totalTrades - wins;
-        const totalWinMoney = wins * payoffPerWin;
-        const totalLossMoney = losses * risk;
-        const netProfit = totalWinMoney - totalLossMoney;
-        const finalEquity = capital + netProfit;
-        const growthPct = ((netProfit / capital) * 100).toFixed(1);
-
-        document.getElementById('monthsDisplay').innerText = months + (months === 1 ? ' Month' : ' Months') + ' (' + tradingDays + ' Trading Days)';
-        document.getElementById('capitalDisplay').innerText = '$' + capital.toLocaleString();
-        document.getElementById('frequencyDisplay').innerText = tradesPerDay + (tradesPerDay === 1 ? ' Trade' : ' Trades') + ' / Day (' + totalTrades + ' Total)';
-        document.getElementById('winRateDisplay').innerText = winRatePct + '% Win Rate';
-        document.getElementById('riskDisplay').innerText = '$' + risk.toFixed(0) + ' (' + riskPct + '% Risk)';
-
-        document.getElementById('dispBase').innerText = '$' + capital.toLocaleString();
-        document.getElementById('dispWinLoss').innerText = wins + 'W / ' + losses + 'L';
-        document.getElementById('dispWinRateSub').innerText = 'At ' + winRatePct + '% Win Rate';
-
-        const profitEl = document.getElementById('dispProfit');
-        profitEl.innerText = (netProfit >= 0 ? '+$' : '-$') + Math.abs(netProfit).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        profitEl.style.color = netProfit >= 0 ? 'var(--green)' : 'var(--red)';
-
-        document.getElementById('dispEquity').innerText = '$' + finalEquity.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        document.getElementById('dispGrowthSub').innerText = (growthPct >= 0 ? '+' : '') + growthPct + '% Growth';
-      }
-
-      function onCapitalChange() {
-        const capital = parseFloat(document.getElementById('capitalSlider').value);
-        const riskSlider = document.getElementById('riskSlider');
-        const maxRiskAllowed = Math.round(capital * 0.05);
-        riskSlider.max = maxRiskAllowed;
-        if (parseFloat(riskSlider.value) > maxRiskAllowed) {
-          riskSlider.value = maxRiskAllowed;
-        }
-        updateCalculator();
       }
 
       // Audio Logic
@@ -423,11 +328,11 @@
       }
 
       document.getElementById('topChatBtn').addEventListener('click', function () {
-        openWhatsApp('Hello Himanshu, I would like to inquire about the Institutional Desk Seat.');
+        openWhatsApp('Hello Himanshu, I would like to inquire about the Institutional Desk Seat (' + SITE_URL + ').');
       });
 
       document.getElementById('applyDeskWa').addEventListener('click', function () {
-        openWhatsApp('Hello Himanshu, I am applying for the Institutional Desk Seat (₹40,000). I am ready to execute manually on my device and learn live with the desk.');
+        openWhatsApp('Hello Himanshu, I am applying for the Institutional Desk Seat (₹50,000 / ~$' + currentUsdPrice + ' USD) via ' + SITE_URL + '. I am ready to execute manually on my device alongside the desk.');
       });
 
       document.getElementById('topInstaBtn').addEventListener('click', openInstagram);
@@ -435,15 +340,8 @@
       document.getElementById('ctaAccessBtn').addEventListener('click', scrollToAllocation);
       document.getElementById('applyDeskIg').addEventListener('click', openInstagram);
 
-      ['input', 'change'].forEach(function (evt) {
-        document.getElementById('capitalSlider').addEventListener(evt, onCapitalChange);
-        document.getElementById('monthsSlider').addEventListener(evt, updateCalculator);
-        document.getElementById('frequencySlider').addEventListener(evt, updateCalculator);
-        document.getElementById('winRateSlider').addEventListener(evt, updateCalculator);
-        document.getElementById('riskSlider').addEventListener(evt, updateCalculator);
-      });
-
-      onCapitalChange();
+      renderDeskUsd(FALLBACK_USD_INR, false);
+      fetchLiveUsdRate();
     })();
   </script>
 </body>
