@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://hqlofficial.github.io/himanshuquantitativelabs/">
   <meta property="og:url" content="https://hqlofficial.github.io/himanshuquantitativelabs/">
   <meta property="og:title" content="Hyper Quantitative Labs | Proprietary Execution Desk">
-  <meta property="og:description" content="Private intraday XAU/USD orderflow execution desk and mathematical expectancy modeler. Manual execution across your own terminal and broker.">
+  <meta property="og:description" content="Private intraday XAU/USD orderflow execution desk. Manual execution across your own terminal and broker.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -263,88 +263,6 @@
       font-weight: 700;
     }
 
-    /* Gold Mathematical Expectancy Calculator */
-    .calc-section {
-      max-width: 740px;
-      margin: 0 auto 56px;
-    }
-    .calc-slider-box {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-    }
-    .calc-heading {
-      font-family: 'Cinzel', serif;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-      text-align: left;
-    }
-    .slider-row {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 15px;
-    }
-    .calc-slider-header {
-      display: flex;
-      justify-content: space-between;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      gap: 8px;
-    }
-    .calc-slider {
-      width: 100%;
-      accent-color: var(--gold);
-      cursor: pointer;
-    }
-    .metric-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    @media (min-width: 600px) {
-      .metric-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-    .metric-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
-    }
-    .metric-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-    .metric-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .metric-sub {
-      font-size: 10.5px;
-      color: var(--text-muted);
-    }
-    .model-specs {
-      margin-top: 14px;
-      text-align: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
     /* Institutional Desk Allocation Card */
     .pricing-wrap {
       display: flex;
@@ -528,82 +446,6 @@
       </p>
     </section>
 
-    <!-- Gold Mathematical Expectancy & Risk Modeler -->
-    <section class="calc-section">
-      <div class="section-head">
-        <span class="section-tag">Quantitative Risk Simulation</span>
-        <h3 class="section-title">Gold Expectancy Modeler</h3>
-      </div>
-
-      <div class="calc-slider-box">
-        <div class="calc-heading">MATHEMATICAL EXPECTANCY &amp; RISK MODELER (XAU/USD)</div>
-
-        <div class="slider-row">
-          <div class="calc-slider-header">
-            <span style="color:var(--text-muted);">Execution Horizon (1 to 12 Months):</span>
-            <span id="monthsDisplay" style="color:var(--cyan); font-weight:700;">1 Month (22 Trading Days)</span>
-          </div>
-          <input type="range" class="calc-slider" id="monthsSlider" min="1" max="12" step="1" value="1">
-        </div>
-
-        <div class="slider-row">
-          <div class="calc-slider-header">
-            <span style="color:var(--text-muted);">Allocated Capital Base:</span>
-            <span id="capitalDisplay" style="color:var(--gold-light); font-weight:700;">$500</span>
-          </div>
-          <input type="range" class="calc-slider" id="capitalSlider" min="500" max="10000" step="100" value="500">
-        </div>
-
-        <div class="slider-row">
-          <div class="calc-slider-header">
-            <span style="color:var(--text-muted);">Execution Frequency:</span>
-            <span id="frequencyDisplay" style="color:var(--cyan); font-weight:700;">1 Trade / Day (22 Total)</span>
-          </div>
-          <input type="range" class="calc-slider" id="frequencySlider" min="1" max="3" step="1" value="1">
-        </div>
-
-        <div class="slider-row">
-          <div class="calc-slider-header">
-            <span style="color:var(--text-muted);">Assumed Win Rate (Min 25%):</span>
-            <span id="winRateDisplay" style="color:var(--gold-light); font-weight:700;">25% Win Rate</span>
-          </div>
-          <input type="range" class="calc-slider" id="winRateSlider" min="25" max="70" step="1" value="25">
-        </div>
-
-        <div class="slider-row">
-          <div class="calc-slider-header">
-            <span style="color:var(--text-muted);">Risk Threshold Per Execution (5% Cap):</span>
-            <span id="riskDisplay" style="color:var(--red); font-weight:700;">$25 (5.0% Risk)</span>
-          </div>
-          <input type="range" class="calc-slider" id="riskSlider" min="5" max="25" step="1" value="25">
-        </div>
-      </div>
-
-      <div class="metric-grid">
-        <div class="metric-card">
-          <div class="metric-label">STARTING CAPITAL</div>
-          <div class="metric-val" id="dispBase" style="color:var(--gold-light);">$500</div>
-          <div class="metric-sub">Capital Preserved</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">CYCLE WINS / LOSSES</div>
-          <div class="metric-val" id="dispWinLoss" style="color:var(--cyan);">6W / 16L</div>
-          <div class="metric-sub" id="dispWinRateSub">At 25% Win Rate</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">NET SIMULATED PROFIT</div>
-          <div class="metric-val" id="dispProfit" style="color:var(--green);">+$282.50</div>
-          <div class="metric-sub">Net Mathematical Expectancy</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">PROJECTED EQUITY</div>
-          <div class="metric-val" id="dispEquity" style="color:var(--gold-light);">$782.50</div>
-          <div class="metric-sub" id="dispGrowthSub">+56.5% Growth</div>
-        </div>
-      </div>
-
-      <div class="model-specs">Asymmetric Payoff Ratio: 1 : 4.55 &bull; 22 Trading Days / Month &bull; Educational Simulation Only</div>
-    </section>
     <!-- Institutional Desk Allocation -->
     <section>
       <div class="section-head">
@@ -637,7 +479,6 @@
       </div>
     </section>
   </main>
-
   <footer class="footer">
     <strong>HYPER QUANTITATIVE LABS</strong>
     <p style="margin-top:6px;">Proprietary execution infrastructure and mathematical expectancy research. Not retail investment advice. Capital risk applies to all financial market execution.</p>
@@ -713,64 +554,6 @@
         if (btn) btn.innerText = next === 'light' ? 'Mode: Dark' : 'Mode: Light';
       }
 
-      // Gold Expectancy Calculator Logic
-      function updateCalculator() {
-        const months = parseInt(document.getElementById('monthsSlider').value, 10);
-        const capital = parseFloat(document.getElementById('capitalSlider').value);
-        const tradesPerDay = parseInt(document.getElementById('frequencySlider').value, 10);
-        const tradingDays = months * 22;
-        const totalTrades = tradesPerDay * tradingDays;
-        const winRatePct = parseInt(document.getElementById('winRateSlider').value, 10);
-        const risk = parseFloat(document.getElementById('riskSlider').value);
-        const riskPct = ((risk / capital) * 100).toFixed(1);
-        const rr = 4.55;
-        const payoffPerWin = risk * rr;
-
-        const wins = Math.round(totalTrades * (winRatePct / 100));
-        const losses = totalTrades - wins;
-        const totalWinMoney = wins * payoffPerWin;
-        const totalLossMoney = losses * risk;
-        const netProfit = totalWinMoney - totalLossMoney;
-        const finalEquity = capital + netProfit;
-        const growthPct = ((netProfit / capital) * 100).toFixed(1);
-
-        document.getElementById('monthsDisplay').innerText = months + (months === 1 ? ' Month' : ' Months') + ' (' + tradingDays + ' Trading Days)';
-        document.getElementById('capitalDisplay').innerText = '$' + capital.toLocaleString();
-        document.getElementById('frequencyDisplay').innerText = tradesPerDay + (tradesPerDay === 1 ? ' Trade' : ' Trades') + ' / Day (' + totalTrades + ' Total)';
-        document.getElementById('winRateDisplay').innerText = winRatePct + '% Win Rate';
-        document.getElementById('riskDisplay').innerText = '$' + risk.toFixed(0) + ' (' + riskPct + '% Risk)';
-
-        document.getElementById('dispBase').innerText = '$' + capital.toLocaleString();
-        document.getElementById('dispWinLoss').innerText = wins + 'W / ' + losses + 'L';
-        document.getElementById('dispWinRateSub').innerText = 'At ' + winRatePct + '% Win Rate';
-
-        const profitEl = document.getElementById('dispProfit');
-        profitEl.innerText = (netProfit >= 0 ? '+$' : '-$') + Math.abs(netProfit).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        profitEl.style.color = netProfit >= 0 ? 'var(--green)' : 'var(--red)';
-
-        document.getElementById('dispEquity').innerText = '$' + finalEquity.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        document.getElementById('dispGrowthSub').innerText = (growthPct >= 0 ? '+' : '') + growthPct + '% Growth';
-      }
-
-      function onCapitalChange() {
-        const capital = parseFloat(document.getElementById('capitalSlider').value);
-        const riskSlider = document.getElementById('riskSlider');
-        const maxRiskAllowed = Math.round(capital * 0.05);
-        riskSlider.max = maxRiskAllowed;
-        if (parseFloat(riskSlider.value) > maxRiskAllowed) {
-          riskSlider.value = maxRiskAllowed;
-        }
-        updateCalculator();
-      }
-
-      ['input', 'change'].forEach(function (evt) {
-        document.getElementById('capitalSlider').addEventListener(evt, onCapitalChange);
-        document.getElementById('monthsSlider').addEventListener(evt, updateCalculator);
-        document.getElementById('frequencySlider').addEventListener(evt, updateCalculator);
-        document.getElementById('winRateSlider').addEventListener(evt, updateCalculator);
-        document.getElementById('riskSlider').addEventListener(evt, updateCalculator);
-      });
-
       // Audio Logic
       const audioEl = document.getElementById('deskAudio');
       const audioBtn = document.getElementById('audioToggleBtn');
@@ -826,7 +609,6 @@
       document.getElementById('ctaAccessBtn').addEventListener('click', scrollToAllocation);
       document.getElementById('applyDeskIg').addEventListener('click', openInstagram);
 
-      onCapitalChange();
       renderDeskUsd(FALLBACK_USD_INR, false);
       fetchLiveUsdRate();
     })();
